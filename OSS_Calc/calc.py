@@ -8,17 +8,15 @@ class Calculator:
 
         self.expression = ""
 
-        # 입력창
         self.entry = tk.Entry(root, font=("Arial", 24), justify="right")
         self.entry.pack(fill="both", ipadx=8, ipady=15, padx=10, pady=10)
 
-        # 버튼 생성 (여기 수정됨: 마지막 줄에 '%' 추가)
         buttons = [
             ['7', '8', '9', '/'],
             ['4', '5', '6', '*'],
             ['1', '2', '3', '-'],
             ['0', '.', 'C', '+'],
-            ['%', '=']  # 기존 ['='] 에서 ['%', '='] 로 변경
+            ['**', '=']
         ]
 
         for row in buttons:
@@ -38,10 +36,9 @@ class Calculator:
             self.expression = ""
         elif char == '=':
             try:
-                # eval 함수가 % 연산도 자동으로 처리함
-                self.expression = str(eval(self.expression))
+            self.expression = str(eval(self.expression))
             except Exception:
-                self.expression = "에러"
+                self.expression = "계산 오류"
         else:
             self.expression += str(char)
 
