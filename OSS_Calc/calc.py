@@ -8,6 +8,7 @@ class Calculator:
 
         self.expression = ""
 
+        # 입력창
         self.entry = tk.Entry(root, font=("Arial", 24), justify="right")
         self.entry.pack(fill="both", ipadx=8, ipady=15, padx=10, pady=10)
 
@@ -36,7 +37,7 @@ class Calculator:
             self.expression = ""
         elif char == '=':
             try:
-            self.expression = str(eval(self.expression))
+                self.expression = str(eval(self.expression))
             except Exception:
                 self.expression = "계산 오류"
         else:
